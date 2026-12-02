@@ -24,4 +24,8 @@ Do not use `SchemeAudit_Preprocessed_Unlabelled.csv` as the raw upload. It is al
 
 ## Endpoint contract
 
-Send a raw CSV as multipart field `file` to `POST /api/analyze` with the `X-API-Key` header. Each result has `metadata`, `votes` keyed by model name, `flag_count`, `is_anomaly`, `label` (`Anomaly` or `Non-anomaly`), and `scores`. Overall anomaly classification uses at least two model flags; a single-model `/api/predict/{model}` response uses that model's individual flag.
+Send a raw CSV as multipart field `file` to `POST /api/analyze` with the `X-API-Key` header. Each result has `metadata`, `votes` keyed by model name, `flag_count`, `is_anomaly`, `label` (`Anomaly` or `Non-anomaly`), `scores`, and model-based `explanations` when a reference vector is available. Explanations estimate field impact by replacing one input field with the training reference profile and rescoring; they are not causal findings. Overall anomaly classification uses at least two model flags; a single-model `/api/predict/{model}` response uses that model's individual flag.
+
+## Render deployment
+
+This repository root contains `app/`, `models/`, `requirements.txt`, and `train.py`; leave Render's Root Directory empty (repository root). Use build command `pip install -r requirements.txt` and start command `uvicorn app.main:app --host 0.0.0.0 --port $PORT`. Set `PYTHON_VERSION=3.11.11`, `API_KEY`, and `FRONTEND_ORIGIN` in the Render service environment. The Python and ML package pins must match the environment used to create the saved model files.
