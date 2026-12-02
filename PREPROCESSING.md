@@ -28,4 +28,4 @@ Send a raw CSV as multipart field `file` to `POST /api/analyze` with the `X-API-
 
 ## Render deployment
 
-This repository root contains `app/`, `models/`, `requirements.txt`, and `train.py`; leave Render's Root Directory empty (repository root). Use build command `pip install -r requirements.txt` and start command `uvicorn app.main:app --host 0.0.0.0 --port $PORT`. Set `PYTHON_VERSION=3.11.11`, `API_KEY`, and `FRONTEND_ORIGIN` in the Render service environment. The Python and ML package pins must match the environment used to create the saved model files.
+This repository root contains `app/`, `models/`, `requirements.txt`, and `train.py`; leave Render's Root Directory empty (repository root). Use build command `pip install -r requirements.txt` and start command `uvicorn app.main:app --host 0.0.0.0 --port $PORT`. Set `PYTHON_VERSION=3.11.11`, `API_KEY`, and `FRONTEND_ORIGIN=https://schemeaudit.vercel.app` in the Render service environment. Additional allowed origins can be set as a comma-separated `FRONTEND_ORIGINS` value. The Python and ML package pins must match the environment used to create the saved model files.
