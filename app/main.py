@@ -17,7 +17,7 @@ from .preprocessing import DISPLAY_COLUMNS, FEATURE_COLUMNS, validate_raw_featur
 
 class Settings(BaseSettings):
     api_key: str = ""
-    frontend_origin: str = "http://schemeaudit.vercel.app"
+    frontend_origin: str = "http://localhost:5173"
     frontend_origins: str = "https://schemeaudit.vercel.app"
     max_upload_size_mb: int = 10
     model_config = {"env_file": ".env"}
@@ -58,10 +58,14 @@ async def lifespan(app):
 
 app = FastAPI(title="SchemeAudit API", version="1.1", lifespan=lifespan)
 cors_origins = {
+    "http://localhost:5173",
+    "https://schemeaudit.vercel.app",
+}
+cors_origins.update({
     origin.strip().rstrip("/")
     for origin in [cfg.frontend_origin, *cfg.frontend_origins.split(",")]
     if origin.strip()
-}
+})
 app.add_middleware(CORSMiddleware, allow_origins=sorted(cors_origins), allow_methods=["*"], allow_headers=["*"])
 _hdr = APIKeyHeader(name="X-API-Key", auto_error=False)
 
